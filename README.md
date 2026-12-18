@@ -2,6 +2,9 @@
 
 Name: Mandar Dhake
 Student ID: GH1058568
+Video demonstration:https://youtu.be/-9qEkF1-p4U
+
+GitHub repository: https://github.com/mandardhakede-ui/hotel-reservation-database
 
 ## Quick start
 
