@@ -1,0 +1,63 @@
+=== sql/01_create_and_load.sql
+=== sql/02_queries.sql
++----------------+-----------+-------------+------------+------------+-------------+
+| reservation_id | last_name | room_number | check_in   | check_out  | status      |
++----------------+-----------+-------------+------------+------------+-------------+
+|              1 | Becker    | 201         | 2026-10-02 | 2026-10-05 | checked_out |
+|              2 | Murphy    | 101         | 2026-10-10 | 2026-10-12 | checked_out |
+|              3 | Sharma    | 401         | 2026-11-01 | 2026-11-05 | checked_out |
+|              4 | Haddad    | 301         | 2026-11-14 | 2026-11-17 | checked_out |
+|              5 | Becker    | 401         | 2026-12-08 | 2026-12-12 | checked_in  |
+|              6 | Rossi     | 202         | 2026-12-20 | 2026-12-23 | confirmed   |
+|              7 | Murphy    | 102         | 2026-12-22 | 2026-12-27 | cancelled   |
++----------------+-----------+-------------+------------+------------+-------------+
++-------------+--------+-----------------+
+| room_number | name   | price_per_night |
++-------------+--------+-----------------+
+| 201         | Double |          110.00 |
+| 301         | Family |          160.00 |
+| 401         | Suite  |          240.00 |
++-------------+--------+-----------------+
++---------+----------+---------+
+| month   | payments | total   |
++---------+----------+---------+
+| 2026-10 |        2 |  528.00 |
+| 2026-11 |        3 | 1614.00 |
+| 2026-12 |        1 |  500.00 |
++---------+----------+---------+
++----------------+-----------+---------+
+| reservation_id | room_cost | paid    |
++----------------+-----------+---------+
+|              1 |    330.00 |  388.00 |
+|              2 |    140.00 |  140.00 |
+|              3 |    960.00 | 1078.00 |
+|              4 |    480.00 |  536.00 |
+|              5 |   1000.00 |  500.00 |
+|              6 |    360.00 |    0.00 |
++----------------+-----------+---------+
++------------+-----------+----------+
+| first_name | last_name | bookings |
++------------+-----------+----------+
+| Anna       | Becker    |        2 |
++------------+-----------+----------+
++------------+-----------+
+| first_name | last_name |
++------------+-----------+
+| Jonas      | Weber     |
++------------+-----------+
++----------------+-------------+
+| reservation_id | status      |
++----------------+-------------+
+|              1 | checked_out |
+|              2 | checked_out |
+|              3 | checked_out |
+|              4 | checked_out |
+|              5 | checked_in  |
+|              6 | confirmed   |
+|              8 | confirmed   |
++----------------+-------------+
+=== sql/03_rule_tests.sql
+ERROR 3819 (HY000) at line 2: Check constraint 'reservations_chk_1' is violated.
+ERROR 1062 (23000) at line 3: Duplicate entry 'anna.becker@example.com' for key 'guests.email'
+ERROR 1451 (23000) at line 4: Cannot delete or update a parent row: a foreign key constraint fails (`hotel_easy`.`reservations`, CONSTRAINT `reservations_ibfk_1` FOREIGN KEY (`guest_id`) REFERENCES `guests` (`guest_id`))
+ERROR 3819 (HY000) at line 5: Check constraint 'reservations_chk_2' is violated.
